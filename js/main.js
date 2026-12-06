@@ -185,7 +185,7 @@ var portfolioKeyword;
 			https://developers.google.com/maps/documentaztion/javascript/examples/marker-simple
 		*/
 		// When the window has finished loading create our google map below
-		google.maps.event.addDomListener(window, 'load', initializeMap);
+		if (window.google && google.maps) { google.maps.event.addDomListener(window, 'load', initializeMap); }
 	
 		function initializeMap() {
 			
@@ -701,7 +701,7 @@ var portfolioKeyword;
 		
 		if(path == "") {  // if hash tag doesnt exists - go to first page
 			var firstPage = $('.nav-menu li').first().find('a').attr('href');
-			path = firstPage.slice(2,firstPage.length);
+			path = firstPage.slice(firstPage.indexOf('#/') + 2);
 			
 			
 			if(classicLayout) {
